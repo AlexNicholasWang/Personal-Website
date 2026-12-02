@@ -51,7 +51,7 @@ export const experience: Experience[] = [
 ];
 
 export const projects = [
-  { name: "Sophron AI", logo: "sophron-ai", recognition: "Top 10% of applicants for Y Combinator’s Fall 2026 batch", kind: "AI for software engineering", description: "An AI agent for making and testing changes in unfamiliar codebases.", url: "https://sophronai.org" },
+  { name: "Sophron AI", logo: "sophron-ai", recognition: "Top 10% of the Y Combinator Fall 2026 batch", kind: "AI for software engineering", description: "An AI agent for making and testing changes in unfamiliar codebases.", url: "https://sophronai.org" },
   { name: "LA Pokerbots", logo: "la-pokerbots", kind: "Poker AI · Python · Monte Carlo", description: "A student-run AI competition. I also built a Python poker engine using Monte Carlo simulation and opponent modeling.", url: "https://github.com/AlexNicholasWang/LAPokerbots" },
   { name: "Euler Chess Engine", kind: "C++ · Game AI", description: "A chess engine using minimax search, alpha-beta pruning, and transposition tables.", url: "https://eulerchessengine.site/" },
 ];
