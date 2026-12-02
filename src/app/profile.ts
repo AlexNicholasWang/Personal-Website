@@ -31,7 +31,7 @@ export const featuredResearch: (Research & { illustration: "flow" | "graph" | "v
 
 type Experience = {
   company: string;
-  initials: string;
+  logo: string;
   role: string;
   date?: string;
   place?: string;
@@ -40,19 +40,19 @@ type Experience = {
 
 export const experience: Experience[] = [
   {
-    company: "Dreach (YC P26)", initials: "D", role: "Research Intern",
+    company: "Dreach (YC P26)", logo: "dreach", role: "Research Intern",
     description: "Studied which public signals predict hiring demand and helped improve evaluation rubrics for AI agents.",
   },
   {
-    company: "Manispace Capital", initials: "MC", role: "Quantitative Developer Intern",
+    company: "Manispace Capital", logo: "manispace-capital", role: "Quantitative Developer Intern",
     date: "Jun 2026 – Aug 2026", place: "New York, NY",
     description: "Built news-event backtesting tools and worked on futures research. Ported a return-forecasting model from MATLAB to Python and added batch runs to the team’s backtesting framework.",
   },
 ];
 
 export const projects = [
-  { name: "Sophron AI", kind: "AI for software engineering", description: "An AI agent for making and testing changes in unfamiliar codebases.", url: "https://sophronai.org" },
-  { name: "LA Pokerbots", kind: "Poker AI · Python · Monte Carlo", description: "A student-run AI competition. I also built a Python poker engine using Monte Carlo simulation and opponent modeling.", url: "https://github.com/AlexNicholasWang/LAPokerbots" },
+  { name: "Sophron AI", logo: "sophron-ai", recognition: "Top 10% of applicants for Y Combinator’s Fall 2026 batch", kind: "AI for software engineering", description: "An AI agent for making and testing changes in unfamiliar codebases.", url: "https://sophronai.org" },
+  { name: "LA Pokerbots", logo: "la-pokerbots", kind: "Poker AI · Python · Monte Carlo", description: "A student-run AI competition. I also built a Python poker engine using Monte Carlo simulation and opponent modeling.", url: "https://github.com/AlexNicholasWang/LAPokerbots" },
   { name: "Euler Chess Engine", kind: "C++ · Game AI", description: "A chess engine using minimax search, alpha-beta pruning, and transposition tables.", url: "https://eulerchessengine.site/" },
 ];
 

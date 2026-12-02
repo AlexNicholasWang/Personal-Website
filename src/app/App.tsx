@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { BrainCircuit, BriefcaseBusiness, Github, Linkedin, Mail, Moon, Sun } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { BriefcaseBusiness, Github, Linkedin, Mail, Moon, Sun } from "lucide-react";
 import { awards, coursework, experience, featuredResearch, projects, skills } from "./profile";
 
 const EMAIL = "alexwang770@ucla.edu";
@@ -61,6 +61,14 @@ function ResearchIllustration({ type }: { type: "flow" | "graph" | "vision" }) {
   );
 }
 
+function EntryMark({ logo, children }: { logo?: string; children?: ReactNode }) {
+  return (
+    <span className="organization-mark" aria-hidden="true">
+      {logo ? <img src={`${import.meta.env.BASE_URL}logos/${logo}.png`} alt="" width="64" height="64" loading="lazy" /> : children}
+    </span>
+  );
+}
+
 export default function App() {
   return (
     <>
@@ -111,9 +119,9 @@ export default function App() {
         <section className="section" id="work" aria-labelledby="experience-title">
           <h2 id="experience-title">Industry Experience</h2>
           <ul className="entry-list">
-            {experience.map(({ company, initials, role, date, place, description }) => (
+            {experience.map(({ company, logo, role, date, place, description }) => (
               <li className="experience-entry entry" key={company}>
-                <span className="organization-mark" aria-hidden="true">{initials}</span>
+                <EntryMark logo={logo} />
                 <div>
                   <h3>{company}</h3>
                   <p className="entry-role">{role}</p>
@@ -128,12 +136,13 @@ export default function App() {
         <section className="section" id="projects" aria-labelledby="projects-title">
           <h2 id="projects-title">Selected Projects</h2>
           <ul className="entry-list">
-            {projects.map(({ name, kind, description, url }, i) => (
+            {projects.map(({ name, kind, description, url, logo, recognition }) => (
               <li className="experience-entry entry" key={name}>
-                <span className="organization-mark" aria-hidden="true">{i < 2 ? <BrainCircuit size={23} /> : <BriefcaseBusiness size={21} />}</span>
+                <EntryMark logo={logo}><BriefcaseBusiness size={21} /></EntryMark>
                 <div>
                   <h3><a href={url}>{name}</a></h3>
                   <p className="entry-meta">{kind}</p>
+                  {recognition && <p className="project-recognition">{recognition}</p>}
                   <p>{description}</p>
                 </div>
               </li>

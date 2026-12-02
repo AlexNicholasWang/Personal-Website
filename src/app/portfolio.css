@@ -187,7 +187,23 @@ nav a:hover { color: var(--link); text-decoration: underline; }
   border-radius: .55rem;
   background: var(--surface);
   color: var(--link);
-  font: 500 1.15rem/1 var(--serif);
+  overflow: hidden;
+}
+.organization-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.entry .project-recognition {
+  width: fit-content;
+  padding: .1rem .55rem;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--mark);
+  color: var(--link);
+  font-size: .8125rem;
+  font-weight: 600;
 }
 details { border-top: 1px solid var(--rule); padding-top: .8rem; }
 summary { width: fit-content; padding: .15rem 0; color: var(--link); cursor: pointer; }
