@@ -29,48 +29,31 @@ export const featuredResearch: (Research & { illustration: "flow" | "graph" | "v
   },
 ];
 
-export const additionalResearch: Research[] = [
-  {
-    title: "Random Walks and Expander Graphs",
-    group: "University of Delaware · GEMS REU",
-    advisor: "Prof. Sebastian Cioaba",
-    description: "Studied the structural properties of expander graphs and their connections to probability and spectral graph theory.",
-  },
-  {
-    title: "Low-Rank Bandits for Model Adaptation",
-    group: "UCLA · BruinML Group",
-    advisor: "William Chang",
-    description: "Co-developed a low-rank bandit algorithm for adapting pretrained models and worked on stability guarantees for multi-agent systems.",
-  },
-];
+type Experience = {
+  company: string;
+  initials: string;
+  role: string;
+  date?: string;
+  place?: string;
+  description: string;
+};
 
-export const experience = [
+export const experience: Experience[] = [
+  {
+    company: "Dreach (YC P26)", initials: "D", role: "Research Intern",
+    description: "Studied which public signals predict hiring demand and helped improve evaluation rubrics for AI agents.",
+  },
   {
     company: "Manispace Capital", initials: "MC", role: "Quantitative Developer Intern",
     date: "Jun 2026 – Aug 2026", place: "New York, NY",
     description: "Built news-event backtesting tools and worked on futures research. Ported a return-forecasting model from MATLAB to Python and added batch runs to the team’s backtesting framework.",
-  },
-  {
-    company: "Golden Keys Realty Group", initials: "GK", role: "Software Engineer Intern",
-    date: "Jan 2026 – Mar 2026", place: "Elkton, MD",
-    description: "Worked on a tenant dashboard and customer service tools.",
-  },
-  {
-    company: "Speeder Solutions LLC", initials: "SS", role: "Software Engineer Intern",
-    date: "Jun 2025 – Aug 2025", place: "New Castle, DE",
-    description: "Worked on AI-assisted photo processing and apparel production software.",
   },
 ];
 
 export const projects = [
   { name: "Sophron AI", kind: "AI for software engineering", description: "An AI agent for making and testing changes in unfamiliar codebases.", url: "https://sophronai.org" },
   { name: "LA Pokerbots", kind: "Poker AI · Python · Monte Carlo", description: "A student-run AI competition. I also built a Python poker engine using Monte Carlo simulation and opponent modeling.", url: "https://github.com/AlexNicholasWang/LAPokerbots" },
-  { name: "Euler’s Chess Engine", kind: "C++ · Game AI", description: "A chess engine using minimax search, alpha-beta pruning, and transposition tables.", url: "https://eulerchessengine.site/" },
-  { name: "Keyfolio", kind: "Full-stack platform", description: "A property management platform for landlords and tenants.", url: "https://goldenkeyscapital.app/" },
-  { name: "Cosmas", kind: "AI assistant", description: "An AI assistant for navigating public benefits eligibility.", url: "https://cosmas.cfd/" },
-  { name: "InkWells", kind: "AI photo editing", description: "An AI-powered photo editor.", url: "https://inkwell.pics/" },
-  { name: "TON-619", kind: "Physics simulation", description: "A black hole simulation inspired by one of the largest known black holes.", url: "https://ton619.cfd/" },
-  { name: "Tic-Tac-Toe Solver", kind: "Game theory", description: "An interactive solver that demonstrates optimal play.", url: "https://tictactoesolver.fun/" },
+  { name: "Euler Chess Engine", kind: "C++ · Game AI", description: "A chess engine using minimax search, alpha-beta pruning, and transposition tables.", url: "https://eulerchessengine.site/" },
 ];
 
 export const coursework = [

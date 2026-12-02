@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { BrainCircuit, BriefcaseBusiness, Github, Linkedin, Mail, Moon, Sun } from "lucide-react";
-import { additionalResearch, awards, coursework, experience, featuredResearch, projects, skills } from "./profile";
+import { awards, coursework, experience, featuredResearch, projects, skills } from "./profile";
 
 const EMAIL = "alexwang770@ucla.edu";
 const sections = [
@@ -82,7 +82,7 @@ export default function App() {
             <h1 id="name">Alexander Wang</h1>
             <p className="subtitle">Mathematics of Computation at <a href="https://www.ucla.edu/">UCLA</a></p>
             <p>I’m an undergraduate at UCLA interested in optimization, reinforcement learning, and how reasoning models learn new behaviors. My research spans machine learning, spectral graph theory, and mathematical finance.</p>
-            <p>In UCLA’s Mathematical &amp; Statistical Finance Group, I study how to separate components of equity order flow for return forecasting. I’ve also worked on multimodal model efficiency with StarAI and studied random walks and expander graphs through UCLA’s Directed Reading Program and at the University of Delaware.</p>
+            <p>In UCLA’s Mathematical &amp; Statistical Finance Group, I study how to separate components of equity order flow for return forecasting. I’ve also worked on multimodal model efficiency with StarAI and studied random walks and expander graphs through UCLA’s Directed Reading Program.</p>
             <p>Previously, I was a quantitative developer intern at Manispace Capital, where I built tools for backtesting trading strategies around news events. Outside the lab, I started <a href="https://github.com/AlexNicholasWang/LAPokerbots">LA Pokerbots</a>, a student competition for poker-playing AI agents.</p>
             <ul className="pills" id="contact" aria-label="Contact and profiles">
               <li><a className="pill" href={`mailto:${EMAIL}`}><Mail size={15} aria-hidden="true" /> Email</a></li>
@@ -106,18 +106,6 @@ export default function App() {
               </li>
             ))}
           </ul>
-          <details>
-            <summary>More research experience</summary>
-            <ul className="entry-list disclosure">
-              {additionalResearch.map(({ title, group, advisor, description }) => (
-                <li className="entry" key={title}>
-                  <h3>{title}</h3>
-                  <p className="entry-meta">{group} · {advisor}</p>
-                  <p>{description}</p>
-                </li>
-              ))}
-            </ul>
-          </details>
         </section>
 
         <section className="section" id="work" aria-labelledby="experience-title">
@@ -129,7 +117,7 @@ export default function App() {
                 <div>
                   <h3>{company}</h3>
                   <p className="entry-role">{role}</p>
-                  <p className="entry-meta">{date} · {place}</p>
+                  {(date || place) && <p className="entry-meta">{[date, place].filter(Boolean).join(" · ")}</p>}
                   <p>{description}</p>
                 </div>
               </li>
@@ -140,9 +128,9 @@ export default function App() {
         <section className="section" id="projects" aria-labelledby="projects-title">
           <h2 id="projects-title">Selected Projects</h2>
           <ul className="entry-list">
-            {projects.slice(0, 4).map(({ name, kind, description, url }, i) => (
+            {projects.map(({ name, kind, description, url }, i) => (
               <li className="experience-entry entry" key={name}>
-                <span className="organization-mark" aria-hidden="true">{i === 0 || i === 1 ? <BrainCircuit size={23} /> : <BriefcaseBusiness size={21} />}</span>
+                <span className="organization-mark" aria-hidden="true">{i < 2 ? <BrainCircuit size={23} /> : <BriefcaseBusiness size={21} />}</span>
                 <div>
                   <h3><a href={url}>{name}</a></h3>
                   <p className="entry-meta">{kind}</p>
@@ -151,18 +139,6 @@ export default function App() {
               </li>
             ))}
           </ul>
-          <details>
-            <summary>More projects</summary>
-            <ul className="entry-list disclosure">
-              {projects.slice(4).map(({ name, kind, description, url }) => (
-                <li className="entry" key={name}>
-                  <h3><a href={url}>{name}</a></h3>
-                  <p className="entry-meta">{kind}</p>
-                  <p>{description}</p>
-                </li>
-              ))}
-            </ul>
-          </details>
         </section>
 
         <section className="section" id="miscellaneous" aria-labelledby="misc-title">
