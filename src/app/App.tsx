@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { BriefcaseBusiness, Github, Linkedin, Mail, Moon, Sun } from "lucide-react";
-import { awards, coursework, experience, featuredResearch, projects, skills } from "./profile";
+import { LA_POKERBOTS_URL, awards, coursework, experience, featuredResearch, projects, skills } from "./profile";
 
 const EMAIL = "alexwang770@ucla.edu";
 const sections = [
@@ -61,6 +61,10 @@ function ResearchIllustration({ type }: { type: "flow" | "graph" | "vision" }) {
   );
 }
 
+function ExternalLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+  return <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}</a>;
+}
+
 function EntryMark({ logo, children }: { logo?: string; children?: ReactNode }) {
   return (
     <span className="organization-mark" aria-hidden="true">
@@ -88,14 +92,14 @@ export default function App() {
           <img className="portrait" src={`${import.meta.env.BASE_URL}logo.jpg`} alt="Portrait of Alexander Wang" width="350" height="350" fetchPriority="high" />
           <div className="intro-copy">
             <h1 id="name">Alexander Wang</h1>
-            <p className="subtitle">Mathematics of Computation at <a href="https://www.ucla.edu/">UCLA</a></p>
+            <p className="subtitle">Mathematics of Computation at <ExternalLink href="https://www.ucla.edu/">UCLA</ExternalLink></p>
             <p>I’m an undergraduate at UCLA interested in optimization, reinforcement learning, and how reasoning models learn new behaviors. My research spans machine learning, spectral graph theory, and mathematical finance.</p>
             <p>In UCLA’s Mathematical &amp; Statistical Finance Group, I study how to separate components of equity order flow for return forecasting. I’ve also worked on multimodal model efficiency with StarAI and studied random walks and expander graphs through UCLA’s Directed Reading Program.</p>
-            <p>Previously, I was a quantitative developer intern at Manispace Capital, where I built tools for backtesting trading strategies around news events. Outside the lab, I started <a href="https://github.com/AlexNicholasWang/LAPokerbots">LA Pokerbots</a>, a student competition for poker-playing AI agents.</p>
+            <p>Previously, I was a quantitative developer intern at Manispace Capital, where I built tools for backtesting trading strategies around news events. Outside the lab, I started <ExternalLink href={LA_POKERBOTS_URL}>LA Pokerbots</ExternalLink>, a student competition for poker-playing AI agents.</p>
             <ul className="pills" id="contact" aria-label="Contact and profiles">
               <li><a className="pill" href={`mailto:${EMAIL}`}><Mail size={15} aria-hidden="true" /> Email</a></li>
-              <li><a className="pill" href="https://github.com/AlexNicholasWang"><Github size={15} aria-hidden="true" /> GitHub</a></li>
-              <li><a className="pill" href="https://www.linkedin.com/in/alexwang67/"><Linkedin size={15} aria-hidden="true" /> LinkedIn</a></li>
+              <li><ExternalLink className="pill" href="https://github.com/AlexNicholasWang"><Github size={15} aria-hidden="true" /> GitHub</ExternalLink></li>
+              <li><ExternalLink className="pill" href="https://www.linkedin.com/in/alexwang67/"><Linkedin size={15} aria-hidden="true" /> LinkedIn</ExternalLink></li>
             </ul>
           </div>
         </section>
@@ -140,7 +144,7 @@ export default function App() {
               <li className="experience-entry entry" key={name}>
                 <EntryMark logo={logo}><BriefcaseBusiness size={21} /></EntryMark>
                 <div>
-                  <h3><a href={url}>{name}</a></h3>
+                  <h3><ExternalLink href={url}>{name}</ExternalLink></h3>
                   <p className="entry-meta">{kind}</p>
                   {recognition && <p className="project-recognition">{recognition}</p>}
                   <p>{description}</p>
