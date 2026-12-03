@@ -170,8 +170,55 @@ nav a:hover { color: var(--link); text-decoration: underline; }
   color: var(--link);
   stroke: currentColor;
 }
-.research-poster-link { display: block; border-radius: .55rem; }
-.research-poster-link:hover .research-illustration { border-color: var(--link); }
+.research-poster-trigger {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: .55rem;
+  background: none;
+  cursor: zoom-in;
+}
+.research-poster-trigger:hover .research-illustration { border-color: var(--link); }
+.research-poster-dialog {
+  box-sizing: border-box;
+  width: min(calc(100% - 1.5rem), 106rem);
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: .7rem;
+  background: var(--surface);
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+.research-poster-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+body:has(.research-poster-dialog[open]) { overflow: hidden; }
+.research-poster-toolbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .55rem .75rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+.research-poster-close {
+  padding: .35rem .7rem;
+  border: 1px solid var(--rule);
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--link);
+  font: inherit;
+  cursor: pointer;
+}
+.research-poster-close:hover { border-color: var(--link); }
+.research-poster-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .research-illustration[data-type="vision"] { background: color-mix(in srgb, var(--surface) 91%, #a06b52); }
 .diagram-grid { opacity: .2; }
 .diagram-axis { opacity: .55; }
@@ -244,7 +291,7 @@ summary:hover { text-decoration: underline; text-underline-offset: .18em; }
 
 @media (max-width: 30rem) {
   .research-entry { grid-template-columns: minmax(0, 1fr); }
-  .research-illustration, .research-poster-link { width: min(100%, 12rem); }
+  .research-illustration, .research-poster-trigger { width: min(100%, 12rem); }
   .experience-entry { grid-template-columns: 3.25rem minmax(0, 1fr); gap: .8rem; }
   .organization-mark { width: 3.25rem; }
 }

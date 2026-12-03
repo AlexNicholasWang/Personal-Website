@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { BriefcaseBusiness, Github, Linkedin, Mail, Moon, Sun } from "lucide-react";
 import { LA_POKERBOTS_URL, awards, coursework, experience, featuredResearch, projects, skills } from "./profile";
 
@@ -33,17 +33,39 @@ function ThemeToggle() {
   );
 }
 
-function ResearchIllustration({ type }: { type: "flow" | "drp-poster" | "vision" }) {
-  if (type === "drp-poster") {
-    const src = `${import.meta.env.BASE_URL}research/drp-expander-graphs.webp`;
-    return (
-      <ExternalLink href={src} className="research-poster-link">
-        <img className="research-illustration" src={src}
-          alt="Expander Graphs poster — open full size in a new tab"
+function ResearchPoster() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const src = `${import.meta.env.BASE_URL}research/drp-expander-graphs.webp`;
+
+  return (
+    <>
+      <button ref={trigger} className="research-poster-trigger" type="button"
+        aria-label="View Expander Graphs poster" aria-haspopup="dialog"
+        onClick={() => dialog.current?.showModal()}>
+        <img className="research-illustration" src={src} alt=""
           width={1672} height={941} loading="lazy" />
-      </ExternalLink>
-    );
-  }
+      </button>
+      <dialog ref={dialog} className="research-poster-dialog" aria-labelledby="drp-poster-title"
+        onClose={() => trigger.current?.focus({ preventScroll: true })}
+        onClick={event => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}>
+        <div className="research-poster-toolbar">
+          <h3 id="drp-poster-title">Expander Graphs poster</h3>
+          <form method="dialog">
+            <button className="research-poster-close" type="submit">Close</button>
+          </form>
+        </div>
+        <img src={src} alt="UCLA Directed Reading Program poster on expander graphs, spectral theory, graph construction, and applications."
+          width={1672} height={941} loading="lazy" />
+      </dialog>
+    </>
+  );
+}
+
+function ResearchIllustration({ type }: { type: "flow" | "drp-poster" | "vision" }) {
+  if (type === "drp-poster") return <ResearchPoster />;
 
   return (
     <svg className="research-illustration" data-type={type} viewBox="0 0 200 132" fill="none" aria-hidden="true">
