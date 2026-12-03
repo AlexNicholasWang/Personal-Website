@@ -170,7 +170,8 @@ nav a:hover { color: var(--link); text-decoration: underline; }
   color: var(--link);
   stroke: currentColor;
 }
-.research-illustration[data-type="graph"] { background: color-mix(in srgb, var(--surface) 91%, #66764c); }
+.research-poster-link { display: block; border-radius: .55rem; }
+.research-poster-link:hover .research-illustration { border-color: var(--link); }
 .research-illustration[data-type="vision"] { background: color-mix(in srgb, var(--surface) 91%, #a06b52); }
 .diagram-grid { opacity: .2; }
 .diagram-axis { opacity: .55; }
@@ -243,7 +244,7 @@ summary:hover { text-decoration: underline; text-underline-offset: .18em; }
 
 @media (max-width: 30rem) {
   .research-entry { grid-template-columns: minmax(0, 1fr); }
-  .research-illustration { width: min(100%, 12rem); }
+  .research-illustration, .research-poster-link { width: min(100%, 12rem); }
   .experience-entry { grid-template-columns: 3.25rem minmax(0, 1fr); gap: .8rem; }
   .organization-mark { width: 3.25rem; }
 }

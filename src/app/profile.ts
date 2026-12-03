@@ -7,7 +7,7 @@ type Research = {
   description: string;
 };
 
-export const featuredResearch: (Research & { illustration: "flow" | "graph" | "vision" })[] = [
+export const featuredResearch: (Research & { illustration: "flow" | "drp-poster" | "vision" })[] = [
   {
     title: "Decomposition of Equity Order Flow for Return Forecasting",
     group: "UCLA · Mathematical & Statistical Finance Group",
@@ -20,7 +20,7 @@ export const featuredResearch: (Research & { illustration: "flow" | "graph" | "v
     group: "UCLA · Directed Reading Program",
     advisor: "Daniel Rui",
     description: "Studied mixing-time tradeoffs in iterated replacement and zig-zag products. Presented the work at the UCLA DRP Colloquium.",
-    illustration: "graph",
+    illustration: "drp-poster",
   },
   {
     title: "Efficiency of Multimodal Models",

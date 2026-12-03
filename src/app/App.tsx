@@ -33,7 +33,18 @@ function ThemeToggle() {
   );
 }
 
-function ResearchIllustration({ type }: { type: "flow" | "graph" | "vision" }) {
+function ResearchIllustration({ type }: { type: "flow" | "drp-poster" | "vision" }) {
+  if (type === "drp-poster") {
+    const src = `${import.meta.env.BASE_URL}research/drp-expander-graphs.webp`;
+    return (
+      <ExternalLink href={src} className="research-poster-link">
+        <img className="research-illustration" src={src}
+          alt="Expander Graphs poster — open full size in a new tab"
+          width={1672} height={941} loading="lazy" />
+      </ExternalLink>
+    );
+  }
+
   return (
     <svg className="research-illustration" data-type={type} viewBox="0 0 200 132" fill="none" aria-hidden="true">
       {type === "flow" && <>
@@ -42,12 +53,6 @@ function ResearchIllustration({ type }: { type: "flow" | "graph" | "vision" }) {
         <path className="diagram-secondary" d="M24 94h18V83h26V68h20V59h29V43h28V36h31" />
         <path className="diagram-primary" d="M24 103h31V92h23V77h27V72h24V57h22V47h25" />
         <circle className="diagram-point" cx="151" cy="47" r="4" />
-      </>}
-      {type === "graph" && <>
-        <path className="diagram-secondary" d="M100 22 139 35 155 67 139 97 100 110 61 97 45 67 61 35ZM100 22v88M61 35l78 62M139 35 61 97M45 67h110M45 67l94-32M61 97l94-30" />
-        <path className="diagram-primary" d="M61 35 45 67 100 67 139 35 155 67" />
-        {[[100,22],[139,35],[155,67],[139,97],[100,110],[61,97],[45,67],[61,35],[100,67]].map(([x,y]) =>
-          <circle key={x + "," + y} className="diagram-point" cx={x} cy={y} r="4" />)}
       </>}
       {type === "vision" && <>
         <rect className="diagram-secondary" x="29" y="43" width="48" height="48" rx="5" />
