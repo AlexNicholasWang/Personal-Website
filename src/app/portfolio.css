@@ -158,6 +158,7 @@ nav a:hover { color: var(--link); text-decoration: underline; }
 .entry .entry-meta { color: var(--muted); }
 .research-entry, .experience-entry { display: grid; align-items: start; }
 .research-entry { grid-template-columns: 12.5rem minmax(0, 1fr); gap: 1.75rem; }
+.research-entry-copy { grid-column: -2 / -1; }
 .experience-entry { grid-template-columns: 4rem minmax(0, 1fr); gap: 1.125rem; }
 
 .research-illustration {

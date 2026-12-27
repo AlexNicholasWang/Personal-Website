@@ -106,7 +106,7 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="wrap header-inner">
-          <a className="wordmark" href="#top">Alexander Wang</a>
+          <a className="wordmark" href="#top">Alexander B. Wang</a>
           <nav aria-label="Main navigation">
             {sections.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>
@@ -116,9 +116,9 @@ export default function App() {
 
       <main className="wrap" id="main" tabIndex={-1}>
         <section className="intro" id="about" aria-labelledby="name">
-          <img className="portrait" src={`${import.meta.env.BASE_URL}logo.jpg`} alt="Portrait of Alexander Wang" width="350" height="350" fetchPriority="high" />
+          <img className="portrait" src={`${import.meta.env.BASE_URL}alexander-b-wang.webp`} alt="Portrait of Alexander B. Wang" width={1170} height={1278} />
           <div className="intro-copy">
-            <h1 id="name">Alexander Wang</h1>
+            <h1 id="name">Alexander B. Wang</h1>
             <p className="subtitle">Mathematics of Computation at <ExternalLink href="https://www.ucla.edu/">UCLA</ExternalLink></p>
             <p>I’m an undergraduate at UCLA interested in optimization, reinforcement learning, and how reasoning models learn new behaviors. My research spans machine learning, spectral graph theory, and mathematical finance.</p>
             <p>In UCLA’s Mathematical &amp; Statistical Finance Group, I study how to separate components of equity order flow for return forecasting. I’ve also worked on multimodal model efficiency with StarAI and studied random walks and expander graphs through UCLA’s Directed Reading Program.</p>
@@ -136,8 +136,8 @@ export default function App() {
           <ul className="entry-list">
             {featuredResearch.map(({ title, group, advisor, description, illustration }) => (
               <li className="research-entry entry" key={title}>
-                <ResearchIllustration type={illustration} />
-                <div>
+                {illustration && <ResearchIllustration type={illustration} />}
+                <div className="research-entry-copy">
                   <h3>{title}</h3>
                   <p className="entry-meta">{group} · {advisor}</p>
                   <p>{description}</p>
@@ -185,7 +185,7 @@ export default function App() {
           <h2 id="misc-title">Miscellaneous</h2>
           <div className="education" id="education">
             <h3>University of California, Los Angeles</h3>
-            <p>B.S. in Mathematics of Computation · Expected June 2028</p>
+            <p>B.S. in Mathematics of Computation · Expected June 2029</p>
           </div>
           <details>
             <summary>Coursework, skills, and honors</summary>
@@ -203,7 +203,7 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="wrap footer-inner">
-          <p>© {new Date().getFullYear()} Alexander Wang</p>
+          <p>© {new Date().getFullYear()} Alexander B. Wang</p>
           <a href="#top">Back to top</a>
         </div>
       </footer>

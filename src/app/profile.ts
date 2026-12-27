@@ -5,9 +5,10 @@ type Research = {
   group: string;
   advisor: string;
   description: string;
+  illustration?: "flow" | "drp-poster" | "vision";
 };
 
-export const featuredResearch: (Research & { illustration: "flow" | "drp-poster" | "vision" })[] = [
+export const featuredResearch: Research[] = [
   {
     title: "Decomposition of Equity Order Flow for Return Forecasting",
     group: "UCLA · Mathematical & Statistical Finance Group",
@@ -16,10 +17,10 @@ export const featuredResearch: (Research & { illustration: "flow" | "drp-poster"
     illustration: "flow",
   },
   {
-    title: "Random Walks on Expander Graphs",
+    title: "Expander Graphs & Applications",
     group: "UCLA · Directed Reading Program",
     advisor: "Daniel Rui",
-    description: "Studied mixing-time tradeoffs in iterated replacement and zig-zag products. Presented the work at the UCLA DRP Colloquium.",
+    description: "Presented at the UCLA DRP Colloquium on how eigenvalues govern random-walk mixing and how graph powering and the zig-zag product yield constant-degree expanders. Discussed applications to error correction and log-space undirected connectivity.",
     illustration: "drp-poster",
   },
   {
@@ -28,6 +29,12 @@ export const featuredResearch: (Research & { illustration: "flow" | "drp-poster"
     advisor: "Daniel Israel",
     description: "Studied the tradeoff between computational efficiency and image classification accuracy for multimodal models on ImageNet.",
     illustration: "vision",
+  },
+  {
+    title: "Formal Verification of Data Movement Algorithms",
+    group: "UCLA · VAST Lab · Undergraduate Researcher",
+    advisor: "Chengyue Wang",
+    description: "Developing proofs and worked examples in Lean 4 to formalize properties of data movement algorithms used in hardware.",
   },
 ];
 
@@ -42,8 +49,8 @@ type Experience = {
 
 export const experience: Experience[] = [
   {
-    company: "Dreach (YC P26)", logo: "dreach", role: "Research Intern",
-    description: "Studied which public signals predict hiring demand and helped improve evaluation rubrics for AI agents.",
+    company: "Dreach (YC P26)", logo: "dreach", role: "Software Engineer Intern",
+    description: "Worked on agentic AI workflows and the backend systems that support them.",
   },
   {
     company: "Manispace Capital", logo: "manispace-capital", role: "Quantitative Developer Intern",
@@ -60,7 +67,7 @@ export const projects = [
 
 export const coursework = [
   "Calculus", "Multivariable Calculus", "Linear Algebra", "Differential Equations",
-  "Discrete Mathematics", "Abstract Linear Algebra", "Applied Numerical Methods", "Probability & Statistics",
+  "Discrete Mathematics", "Abstract Linear Algebra",
 ];
 
 export const skills = [
