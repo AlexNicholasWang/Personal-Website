@@ -64,8 +64,21 @@ function ResearchPoster() {
   );
 }
 
-function ResearchIllustration({ type }: { type: "flow" | "drp-poster" | "vision" }) {
+function ResearchIllustration({ type }: { type: "flow" | "drp-poster" | "vision" | "vast" }) {
   if (type === "drp-poster") return <ResearchPoster />;
+
+  if (type === "vast") {
+    return (
+      <img
+        className="research-illustration"
+        src={`${import.meta.env.BASE_URL}research/vast-hardware-verification.webp`}
+        alt=""
+        width={600}
+        height={400}
+        loading="lazy"
+      />
+    );
+  }
 
   return (
     <svg className="research-illustration" data-type={type} viewBox="0 0 200 132" fill="none" aria-hidden="true">

@@ -5,7 +5,7 @@ type Research = {
   group: string;
   advisor: string;
   description: string;
-  illustration?: "flow" | "drp-poster" | "vision";
+  illustration?: "flow" | "drp-poster" | "vision" | "vast";
 };
 
 export const featuredResearch: Research[] = [
@@ -35,6 +35,7 @@ export const featuredResearch: Research[] = [
     group: "UCLA · VAST Lab · Undergraduate Researcher",
     advisor: "Chengyue Wang",
     description: "Developing proofs and worked examples in Lean 4 to formalize properties of data movement algorithms used in hardware.",
+    illustration: "vast",
   },
 ];
 
