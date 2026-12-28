@@ -51,7 +51,7 @@ type Experience = {
 export const experience: Experience[] = [
   {
     company: "Dreach (YC P26)", logo: "dreach", role: "Software Engineer Intern",
-    description: "Worked on agentic AI workflows and the backend systems that support them.",
+    description: "AI Agents & Backend Systems",
   },
   {
     company: "Manispace Capital", logo: "manispace-capital", role: "Quantitative Developer Intern",
