@@ -5,7 +5,7 @@ type Research = {
   group: string;
   advisor: string;
   description: string;
-  illustration?: "flow" | "drp-poster" | "vision" | "vast";
+  illustration?: "flow" | "drp-poster" | "starai" | "vast";
 };
 
 export const featuredResearch: Research[] = [
@@ -28,7 +28,7 @@ export const featuredResearch: Research[] = [
     group: "UCLA · StarAI Lab",
     advisor: "Daniel Israel",
     description: "Studied the tradeoff between computational efficiency and image classification accuracy for multimodal models on ImageNet.",
-    illustration: "vision",
+    illustration: "starai",
   },
   {
     title: "Formal Verification of Data Movement Algorithms",

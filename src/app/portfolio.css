@@ -220,7 +220,12 @@ body:has(.research-poster-dialog[open]) { overflow: hidden; }
   width: 100%;
   height: auto;
 }
-.research-illustration[data-type="vision"] { background: color-mix(in srgb, var(--surface) 91%, #a06b52); }
+.research-logo {
+  aspect-ratio: 200 / 132;
+  object-fit: contain;
+  padding: .6rem;
+  background: #f5f7fb;
+}
 .diagram-grid { opacity: .2; }
 .diagram-axis { opacity: .55; }
 .diagram-secondary { stroke-width: 1.5; opacity: .48; }

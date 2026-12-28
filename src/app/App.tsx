@@ -64,39 +64,29 @@ function ResearchPoster() {
   );
 }
 
-function ResearchIllustration({ type }: { type: "flow" | "drp-poster" | "vision" | "vast" }) {
+function ResearchIllustration({ type }: { type: "flow" | "drp-poster" | "starai" | "vast" }) {
   if (type === "drp-poster") return <ResearchPoster />;
 
-  if (type === "vast") {
+  if (type === "vast" || type === "starai") {
     return (
       <img
-        className="research-illustration"
-        src={`${import.meta.env.BASE_URL}research/vast-hardware-verification.webp`}
+        className="research-illustration research-logo"
+        src={`${import.meta.env.BASE_URL}research/${type}-logo.webp`}
         alt=""
-        width={600}
-        height={400}
+        width={200}
+        height={132}
         loading="lazy"
       />
     );
   }
 
   return (
-    <svg className="research-illustration" data-type={type} viewBox="0 0 200 132" fill="none" aria-hidden="true">
-      {type === "flow" && <>
-        <path className="diagram-grid" d="M24 26h152M24 46h152M24 66h152M24 86h152M24 106h152M44 20v92M72 20v92M100 20v92M128 20v92M156 20v92" />
-        <path className="diagram-axis" d="M24 20v92h152" />
-        <path className="diagram-secondary" d="M24 94h18V83h26V68h20V59h29V43h28V36h31" />
-        <path className="diagram-primary" d="M24 103h31V92h23V77h27V72h24V57h22V47h25" />
-        <circle className="diagram-point" cx="151" cy="47" r="4" />
-      </>}
-      {type === "vision" && <>
-        <rect className="diagram-secondary" x="29" y="43" width="48" height="48" rx="5" />
-        <path className="diagram-grid" d="M45 43v48m16-48v48M29 59h48M29 75h48" />
-        <path className="diagram-secondary" d="M77 51l33 15m-33 17 33-17m12 0 31-25m-31 25h31m-31 0 31 25" />
-        <path className="diagram-primary" d="M77 67h33m12-1h31" />
-        <circle className="diagram-point" cx="116" cy="66" r="7" />
-        {[41,66,91].map(y => <rect key={y} className="diagram-point" x="153" y={y-4} width="18" height="8" rx="3" />)}
-      </>}
+    <svg className="research-illustration" viewBox="0 0 200 132" fill="none" aria-hidden="true">
+      <path className="diagram-grid" d="M24 26h152M24 46h152M24 66h152M24 86h152M24 106h152M44 20v92M72 20v92M100 20v92M128 20v92M156 20v92" />
+      <path className="diagram-axis" d="M24 20v92h152" />
+      <path className="diagram-secondary" d="M24 94h18V83h26V68h20V59h29V43h28V36h31" />
+      <path className="diagram-primary" d="M24 103h31V92h23V77h27V72h24V57h22V47h25" />
+      <circle className="diagram-point" cx="151" cy="47" r="4" />
     </svg>
   );
 }
