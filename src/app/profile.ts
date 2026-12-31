@@ -41,7 +41,7 @@ export const featuredResearch: Research[] = [
 
 type Experience = {
   company: string;
-  logo: string;
+  logo?: string;
   role: string;
   date?: string;
   place?: string;
@@ -51,12 +51,18 @@ type Experience = {
 export const experience: Experience[] = [
   {
     company: "Dreach (YC P26)", logo: "dreach", role: "Software Engineer Intern",
+    date: "Sep 2026 – Dec 2026", place: "San Francisco Bay Area · Remote",
     description: "AI Agents & Backend Systems",
   },
   {
     company: "Manispace Capital", logo: "manispace-capital", role: "Quantitative Developer Intern",
     date: "Jun 2026 – Aug 2026", place: "New York, NY",
     description: "Systemic Equities & Commodities",
+  },
+  {
+    company: "Speeder Solutions LLC", role: "Software Engineer Intern",
+    date: "Jun 2025 – Aug 2025", place: "New Castle, DE · On-site",
+    description: "AI Photo Processing",
   },
 ];
 

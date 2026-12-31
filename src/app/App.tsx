@@ -95,10 +95,10 @@ function ExternalLink({ href, className, children }: { href: string; className?:
   return <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
-function EntryMark({ logo, children }: { logo?: string; children?: ReactNode }) {
+function EntryMark({ logo }: { logo?: string }) {
   return (
     <span className="organization-mark" aria-hidden="true">
-      {logo ? <img src={`${import.meta.env.BASE_URL}logos/${logo}.png`} alt="" width="64" height="64" loading="lazy" /> : children}
+      {logo ? <img src={`${import.meta.env.BASE_URL}logos/${logo}.png`} alt="" width="64" height="64" loading="lazy" /> : <BriefcaseBusiness size={21} />}
     </span>
   );
 }
@@ -172,7 +172,7 @@ export default function App() {
           <ul className="entry-list">
             {projects.map(({ name, kind, description, url, logo, recognition }) => (
               <li className="experience-entry entry" key={name}>
-                <EntryMark logo={logo}><BriefcaseBusiness size={21} /></EntryMark>
+                <EntryMark logo={logo} />
                 <div>
                   <h3><ExternalLink href={url}>{name}</ExternalLink></h3>
                   <p className="entry-meta">{kind}</p>
