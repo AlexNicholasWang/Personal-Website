@@ -51,7 +51,7 @@ type Experience = {
 export const experience: Experience[] = [
   {
     company: "Dreach (YC P26)", logo: "dreach", role: "Software Engineer Intern",
-    date: "Sep 2026 – Dec 2026", place: "San Francisco Bay Area · Remote",
+    date: "Sep 2026 – Dec 2026", place: "San Francisco Bay Area",
     description: "AI Agents & Backend Systems",
   },
   {
@@ -61,7 +61,7 @@ export const experience: Experience[] = [
   },
   {
     company: "Speeder Solutions LLC", role: "Software Engineer Intern",
-    date: "Jun 2025 – Aug 2025", place: "New Castle, DE · On-site",
+    date: "Jun 2025 – Aug 2025", place: "New Castle, DE",
     description: "AI Photo Processing",
   },
 ];
