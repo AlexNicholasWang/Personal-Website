@@ -60,7 +60,7 @@ export const experience: Experience[] = [
     description: "Systemic Equities & Commodities",
   },
   {
-    company: "Speeder Solutions LLC", role: "Software Engineer Intern",
+    company: "Speeder Solutions LLC", logo: "speeder-solutions", role: "Software Engineer Intern",
     date: "Jun 2025 – Aug 2025", place: "New Castle, DE",
     description: "AI Photo Processing",
   },
