@@ -56,7 +56,7 @@ export const experience: Experience[] = [
   {
     company: "Manispace Capital", logo: "manispace-capital", role: "Quantitative Developer Intern",
     date: "Jun 2026 – Aug 2026", place: "New York, NY",
-    description: "Systemic Equities",
+    description: "Systemic Equities & Commodities",
   },
 ];
 
